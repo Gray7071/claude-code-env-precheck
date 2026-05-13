@@ -1,78 +1,73 @@
-# Claude Env Precheck
+# 🔍 Claude Env Precheck
 
-让 Claude Code 在搭建新项目之前**自动审计环境**，列出所需依赖并标注哪些已有、哪些需要安装、预估磁盘占用，避免项目写到一半才发现环境跑不通。
+> **Audit your environment before AI writes a single line of code.** Prevent dependency failures, path issues, and disk overflows before they happen.
 
-## 为什么需要这个 Skill？
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-Supported-purple)](https://anthropic.com)
 
-在 Claude Code 中搭建项目时，Claude 通常会**直接开始创建文件**，跳过环境检查。这会导致：
+[English](#english) | [简体中文](#简体中文)
 
-- npm install 失败 → 排查半天发现是路径问题
-- 缺少 Python/Node → 项目框架都搭好了，依赖装不上
-- 不知道 node_modules 有多大 → 磁盘满了
+---
 
-这个 skill 让 Claude 在动手之前**先回答三个问题**：
+<div id="english"></div>
 
-1. 需要什么环境？
-2. 你有哪些了？
-3. 还有什么需要装？
+## 🌟 Why this Skill?
 
-## 安装
+When using **Claude Code** to scaffold projects, Claude often starts creating files immediately without checking your local environment. This leads to:
+* **`npm install` failures:** Debugging for hours only to find it's a WSL path issue.
+* **Missing Runtime:** The boilerplate is done, but you don't even have Node/Python installed.
+* **Disk Anxiety:** Not knowing that `node_modules` will eat up 500MB of your remaining space.
 
-将仓库克隆到 Claude Code 的 skills 目录：
+This skill forces Claude to be a **responsible architect** instead of just a "coder".
 
-### 方式一：复制到全局 skills
+## 📸 Demo
+![Env Precheck Demo](./examples/demo-screenshot.png)
 
-```bash
-mkdir -p ~/.claude/skills/
-cp SKILL.md ~/.claude/skills/env-precheck.md
-```
+## 🚀 Quick Install
 
-重启 Claude Code 后，在会话中可以使用 `/env-precheck` 调用，或者在搭建新项目时自动触发。
-
-### 方式二：作为项目 skill
+The easiest way to install is to let Claude do it for you. Copy and paste this into your Claude Code terminal:
 
 ```bash
-cp SKILL.md /你的项目/.claude/skills/env-precheck.md
-```
+claude "Please download [https://raw.githubusercontent.com/Gray7071/claude-code-env-precheck/main/SKILL.md](https://raw.githubusercontent.com/Gray7071/claude-code-env-precheck/main/SKILL.md) and save it to my global skills as env-precheck.md"
 
-仅对当前项目生效。
+🛠️ Key Features
+Environment Auditing: Checks Node, Python, Git, and more before execution.
 
-## 效果示例
+Disk Estimation: Provides a rough estimate of node_modules and build artifacts.
 
-```
-## 🔍 环境审计 — 个人网站项目
+Constraint Awareness: Warns about specific environment issues like WSL UNC path limitations.
 
-### 运行时
-| 依赖 | 状态 | 版本 |
-|------|------|------|
-| Node.js | ✅ 已有 | v24.14.0 |
-| npm | ✅ 已有 | 11.9.0 |
+🌟 为什么需要这个 Skill？
+在 Claude Code 中搭建项目时，AI 通常会直接开始创建文件，跳过环境检查。这会导致：
 
-### 包依赖 (npm)
-| 包名 | 大小 | 用途 |
-|------|------|------|
-| react + react-dom | ~200 KB | UI 框架 |
-| vite + @vitejs/plugin-react | ~8 MB | 构建工具 |
-| i18next + react-i18next | ~300 KB | 国际化 |
+安装失败： 报错排查半天，结果发现是路径不兼容。
 
-### 系统依赖
-| 工具 | 状态 |
-|------|------|
-| git | ✅ 已有 |
+缺少运行时： 代码写完了，才发现本地没装 Python 或 Node。
 
-### 📦 总预估
-- node_modules: ~50-80 MB
-- 安装时间: ~1-2 分钟
+存储隐患： 不知道依赖包会占用多少磁盘空间。
 
-### ⚠️ 环境限制
-- WSL UNC 路径 (`\\wsl.localhost\...`) 不支持 npm 脚本
-  → 建议: 项目放在 `C:\Users\...` 路径下
-```
+这个 Skill 让 Claude 在动手前先回答三个问题：需要什么？你有什么？还缺什么？
 
-## 自定义
+🚀 快速安装
+最简单的安装方式是让 Claude 帮你自己安装。在终端输入：
 
-编辑 `SKILL.md` 中的 `trigger` 字段来调整触发条件，或修改输出模板来适配你的项目类型。
+Bash
+claude "请下载 [https://raw.githubusercontent.com/Gray7071/claude-code-env-precheck/main/SKILL.md](https://raw.githubusercontent.com/Gray7071/claude-code-env-precheck/main/SKILL.md) 并将其另存为我的全局技能 env-precheck.md"
+🛠️ 核心功能
+环境审计： 在启动前自动检查运行时版本（Node, Python 等）。
 
-## 许可
+空间预估： 预估依赖包大小，避免磁盘爆满。
 
-MIT License — 详见 [LICENSE](./LICENSE)。
+限制提示： 自动识别 WSL 路径限制等常见坑点。
+
+📄 License
+This project is licensed under the MIT License.
+
+
+---
+
+### 💡 接下来你只需做三件事：
+
+1.  **替换图片链接：** 把你那张照片改名为 `demo-screenshot.png`，放进 `examples` 文件夹里，然后上传。我在代码里已经帮你写好路径了。
+2.  **修改链接中的用户名：** 将上面安装命令里的 `Gray7071` 确认无误。
+3.  **在 GitHub 设置里添加 Tags：** 别忘了我之前提过的 `claude-code`、`ai-agents`

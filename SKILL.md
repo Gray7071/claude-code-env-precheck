@@ -20,9 +20,9 @@ trigger:
 - 引入新的包管理器、运行时或系统依赖
 - 切换工作环境（本地 → 远程、Windows → WSL、etc）
 
-## 执行步骤
+## 执行步骤/ Execution Steps
 
-### 1. 收集信息
+### 1. 收集信息/ Collect Information
 
 先列出这个项目需要的所有依赖：
 
